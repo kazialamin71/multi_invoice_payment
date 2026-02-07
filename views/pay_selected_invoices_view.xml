@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data>
+
+    <!-- Wizard form -->
+    <record id="view_pay_selected_supplier_invoices_wizard_form" model="ir.ui.view">
+      <field name="name">pay.selected.supplier.invoices.wizard.form</field>
+      <field name="model">pay.selected.supplier.invoices.wizard</field>
+      <field name="arch" type="xml">
+        <form string="Pay Selected Supplier Invoices">
+          <group>
+            <field name="partner_id"/>
+            <field name="journal_id"/>
+            <field name="date"/>
+            <field name="reference"/>
+            <field name="cheque_number"/>
+            <field name="cheque_issue_date"/>
+            <field name="cheque_disburse_date"/>
+          </group>
+
+          <separator string="Open Supplier Invoices" />
+
+          <field name="line_ids" nolabel="1">
+            <tree editable="bottom">
+              <field name="select"/>
+              <field name="invoice_id" readonly="1"/>
+              <field name="number" readonly="1"/>
+              <field name="date_invoice" readonly="1"/>
+              <field name="residual" readonly="1"/>
+              <field name="amount"/>
+            </tree>
+          </field>
+
+          <footer>
+            <button string="Create Payment" type="object" name="action_create_payment"
+                    class="oe_highlight"/>
+            <button string="Cancel" class="oe_link" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+    <!-- Wizard action -->
+    <record id="action_pay_selected_supplier_invoices_wizard" model="ir.actions.act_window">
+      <field name="name">Pay Selected Supplier Invoices</field>
+      <field name="res_model">pay.selected.supplier.invoices.wizard</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">form</field>
+      <field name="target">new</field>
+    </record>
+
+    <!-- Add menu entry (optional) -->
+    <menuitem id="menu_pay_selected_supplier_invoices_root"
+              name="Pay Selected Invoices"
+              parent="account.menu_finance_payables"
+              action="action_pay_selected_supplier_invoices_wizard"
+              sequence="50"/>
+
+  </data>
+</openerp>

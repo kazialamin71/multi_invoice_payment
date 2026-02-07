@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data>
+
+    <report
+        id="action_report_payment_voucher"
+        string="Payment Voucher"
+        model="account.voucher"
+        report_type="qweb-pdf"
+        name="multi_invoice_payment.report_payment_voucher"
+        file="multi_invoice_payment.report_payment_voucher"
+    />
+
+  </data>
+</openerp>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data>
+
+    <record id="view_account_voucher_form_inherit_print" model="ir.ui.view">
+      <field name="name">account.voucher.form.inherit.print</field>
+      <field name="model">account.voucher</field>
+
+      <!-- Replace this inherit_id with the correct one from your DB if needed -->
+      <field name="inherit_id" ref="account_voucher.view_vendor_payment_form"/>
+
+      <field name="arch" type="xml">
+        <xpath expr="//header" position="inside">
+          <button name="%(multi_invoice_payment.action_report_payment_voucher)d"
+                  string="Print Voucher"
+                  type="action"
+                  class="oe_highlight"
+                  attrs="{'invisible': [('state','!=','posted')]}"/>
+        </xpath>
+      </field>
+    </record>
+
+  </data>
+</openerp>

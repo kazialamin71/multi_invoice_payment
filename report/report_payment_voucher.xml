@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+  <data>
+
+    <template id="report_payment_voucher">
+      <t t-call="report.html_container">
+        <t t-foreach="docs" t-as="o">
+          <t t-call="report.external_layout">
+
+            <div class="page">
+
+              <h2 style="text-align:center;">Payment Voucher</h2>
+
+              <table class="table table-condensed">
+                <tr>
+                  <td><strong>Voucher No</strong></td>
+                  <td><span t-esc="o.number or o.name or ''"/></td>
+
+                  <td><strong>Date</strong></td>
+                  <td><span t-esc="o.date"/></td>
+                </tr>
+                <tr>
+                  <td><strong>Partner</strong></td>
+                  <td><span t-esc="o.partner_id.name"/></td>
+
+                  <td><strong>Voucher Type</strong></td>
+                  <td><span t-esc="o.type"/></td>
+                </tr>
+                <tr>
+                  <td><strong>Journal</strong></td>
+                  <td><span t-esc="o.journal_id.name"/></td>
+
+                  <td><strong>Journal Entry</strong></td>
+                  <td>
+                    <span t-esc="o.move_id.name if o.move_id else ''"/>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Reference</strong></td>
+                  <td colspan="3"><span t-esc="o.reference or ''"/></td>
+                </tr>
+              </table>
+
+              <h4>Journal Items</h4>
+
+              <table class="table table-bordered table-condensed">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Label</th>
+                    <th>Partner</th>
+                    <th style="text-align:right;">Debit</th>
+                    <th style="text-align:right;">Credit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-if="o.move_id">
+                    <t t-foreach="o.move_id.line_id" t-as="l">
+                      <tr>
+                        <td><span t-esc="l.account_id.code or ''"/> <span t-esc="l.account_id.name"/></td>
+                        <td><span t-esc="l.name"/></td>
+                        <td><span t-esc="l.partner_id.name if l.partner_id else ''"/></td>
+                        <td style="text-align:right;">
+                          <span t-esc="('%.2f' % l.debit)"/>
+                        </td>
+                        <td style="text-align:right;">
+                          <span t-esc="('%.2f' % l.credit)"/>
+                        </td>
+                      </tr>
+                    </t>
+                  </t>
+                </tbody>
+              </table>
+
+              <br/><br/>
+              <table style="width:100%; margin-top:40px;">
+                <tr>
+                  <td style="width:33%; text-align:center;">
+                    _______________________<br/>
+                    <strong>Accounts</strong>
+                  </td>
+                  <td style="width:33%; text-align:center;">
+                    _______________________<br/>
+                    <strong>Treasurer</strong>
+                  </td>
+                  <td style="width:33%; text-align:center;">
+                    _______________________<br/>
+                    <strong>Secretary</strong>
+                  </td>
+                </tr>
+              </table>
+
+            </div>
+
+          </t>
+        </t>
+      </t>
+    </template>
+
+  </data>
+</openerp>
